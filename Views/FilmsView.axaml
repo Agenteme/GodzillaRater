@@ -1,8 +1,77 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:GodzillaRater.ViewModels"
+             xmlns:models="using:GodzillaRater.Models"
              x:Class="GodzillaRater.Views.FilmsView"
              x:DataType="vm:FilmsViewModel">
-  <TextBlock Text="Här kommer filmerna"
-             HorizontalAlignment="Center" VerticalAlignment="Center" />
+            
+
+  <Grid ColumnDefinitions="220,*">
+    <Border Grid.Column="0" Padding="16" Background="#22808080">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Eras" FontSize="22" FontWeight="Bold" Margin="0,0,0,8" />
+
+        <Button Content="All Films"
+                Command="{Binding ShowEraCommand}"
+                CommandParameter="{x:Null}"
+                HorizontalAlignment="Stretch" />
+        <Button Content="Showa Era"
+                Command="{Binding ShowEraCommand}"
+                CommandParameter="{x:Static models:Era.Showa}"
+                HorizontalAlignment="Stretch" />
+        <Button Content="Heisei Era"
+                Command="{Binding ShowEraCommand}"
+                CommandParameter="{x:Static models:Era.Heisei}"
+                HorizontalAlignment="Stretch" />
+        <Button Content="Millennium Era"
+                Command="{Binding ShowEraCommand}"
+                CommandParameter="{x:Static models:Era.Millennium}"
+                HorizontalAlignment="Stretch" />
+        <Button Content="Reiwa Era"
+                Command="{Binding ShowEraCommand}"
+                CommandParameter="{x:Static models:Era.Reiwa}"
+                HorizontalAlignment="Stretch" />
+        <Button Content="TriStar"
+                Command="{Binding ShowEraCommand}"
+                CommandParameter="{x:Static models:Era.TriStar}"
+                HorizontalAlignment="Stretch" />
+        <Button Content="MonsterVerse"
+                Command="{Binding ShowEraCommand}"
+                CommandParameter="{x:Static models:Era.MonsterVerse}"
+                HorizontalAlignment="Stretch" />
+      </StackPanel>
+    </Border>
+  <ScrollViewer Grid.Column="1">
+      <StackPanel Margin="24" Spacing="16">
+        <TextBlock Text="{Binding Heading}" FontSize="28" FontWeight="Bold" />
+
+        <ItemsControl ItemsSource="{Binding VisibleFilms}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:Film">
+              <Border Margin="0,0,0,12" Padding="12"
+                      CornerRadius="8" Background="#22808080">
+                <Grid ColumnDefinitions="100,*">
+                  <!-- Platshållare för poster -->
+                  <Border Width="100" Height="150"
+                          CornerRadius="4" Background="#44808080">
+                    <TextBlock Text="Poster"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                  </Border>
+
+                  <StackPanel Grid.Column="1" Margin="16,0,0,0" Spacing="4">
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Year}" Opacity="0.7" />
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  
+  </Grid>
 </UserControl>
