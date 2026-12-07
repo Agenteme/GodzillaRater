@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GodzillaRater.ViewModels"
+             x:Class="GodzillaRater.Views.WelcomeView"
+             x:DataType="vm:WelcomeViewModel">
+  <Grid>
+    <Border>
+      <Border.Background>
+        <ImageBrush Source="/Assets/Images/Godzilla_(1954).jpg" 
+                    Stretch="UniformToFill" 
+                    AlignmentY="Top" />
+      </Border.Background>
+    </Border>
+
+
+    <Border Background="#66000000" />
+
+  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="24">
+    <TextBlock Text="GODZILLA RATER" FontSize="62" FontWeight="Bold"
+              Foreground="White" HorizontalAlignment="Center" FontFamily="{StaticResource Bloody Night}" />
+    
+    <Button Content="Start" Command="{Binding StartCommand}"
+            FontSize="20" Padding="40,12" HorizontalAlignment="Center" />
+  </StackPanel>
+  </Grid>
+</UserControl>
