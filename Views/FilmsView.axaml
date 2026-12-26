@@ -3,8 +3,12 @@
              xmlns:vm="using:GodzillaRater.ViewModels"
              xmlns:models="using:GodzillaRater.Models"
              x:Class="GodzillaRater.Views.FilmsView"
-             x:DataType="vm:FilmsViewModel">
-            
+             x:DataType="vm:FilmsViewModel"
+             xmlns:conv="using:GodzillaRater.Converters">
+  
+             <UserControl.Resources>
+              <conv:PosterConverter x:Key="PosterConverter" />
+            </UserControl.Resources>
 
   <Grid ColumnDefinitions="220,*">
     <Border Grid.Column="0" Padding="16" Background="#22808080">
@@ -51,13 +55,17 @@
               <Border Margin="0,0,0,12" Padding="12"
                       CornerRadius="8" Background="#22808080">
                 <Grid ColumnDefinitions="100,*">
-                  <!-- Platshållare för poster -->
-                  <Border Width="100" Height="150"
-                          CornerRadius="4" Background="#44808080">
-                    <TextBlock Text="Poster"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                  </Border>
+
+<Border Width="100" Height="150" CornerRadius="4"
+        Background="#44808080" ClipToBounds="True">
+  <Panel>
+    <TextBlock Text="No poster"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center" />
+    <Image Source="{Binding PosterPath, Converter={StaticResource PosterConverter}}"
+           Stretch="UniformToFill" />
+  </Panel>
+</Border>
 
                   <StackPanel Grid.Column="1" Margin="16,0,0,0" Spacing="4">
                     <TextBlock Text="{Binding Title}"

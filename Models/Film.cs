@@ -1,3 +1,12 @@
 namespace GodzillaRater.Models;
 
-public record Film(string Title, int Year, Era Era, string Description);
+public class Film
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public int Year { get; set; }
+    public Era Era { get; set; }
+    public string Description { get; set; } = "";
+    public string? PosterPath { get; set; }
+    public int? Rating { get; set; }
+}
