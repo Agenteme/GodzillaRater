@@ -6,8 +6,9 @@
              x:DataType="vm:FilmsViewModel"
              xmlns:conv="using:GodzillaRater.Converters">
   
-             <UserControl.Resources>
+            <UserControl.Resources>
               <conv:PosterConverter x:Key="PosterConverter" />
+              <conv:RatingToWidthConverter x:Key="RatingToWidthConverter" />
             </UserControl.Resources>
 
   <Grid ColumnDefinitions="220,*">
@@ -72,6 +73,35 @@
                                FontSize="20" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding Year}" Opacity="0.7" />
                     <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+                    <!-- Stjärnbetyg -->
+  <Grid Width="150" HorizontalAlignment="Left" Margin="0,8,0,0"
+        Background="Transparent" Cursor="Hand"
+        PointerPressed="OnStarsPressed">
+
+    <!-- Grå stjärnor (bakgrund) -->
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Opacity="0.3" />
+      <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Opacity="0.3" />
+      <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Opacity="0.3" />
+      <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Opacity="0.3" />
+      <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Opacity="0.3" />
+    </StackPanel>
+
+    <!-- Guldstjärnor, klipps efter betyget -->
+    <Border HorizontalAlignment="Left" ClipToBounds="True"
+            Width="{Binding Rating, Converter={StaticResource RatingToWidthConverter}}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Foreground="Gold" />
+        <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Foreground="Gold" />
+        <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Foreground="Gold" />
+        <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Foreground="Gold" />
+        <TextBlock Text="★" Width="30" FontSize="26" TextAlignment="Center" Foreground="Gold" />
+      </StackPanel>
+    </Border>
+  </Grid>
+
+  <TextBlock Text="{Binding Rating, StringFormat='{}{0:0.0} / 5', TargetNullValue='Not rated'}"
+             Opacity="0.7" />
                   </StackPanel>
                 </Grid>
               </Border>

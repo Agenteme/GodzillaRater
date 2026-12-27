@@ -40,4 +40,12 @@ public partial class FilmsViewModel : ViewModelBase
 
         Heading = era?.ToString() ?? "All films";
     }
+    public void SetRating(Film film, double rating)
+    {
+        film.Rating = film.Rating == rating ? null : rating;
+
+        using var db = new AppDbContext();
+        db.Films.Update(film);
+        db.SaveChanges();
+    }
 }
